@@ -1,6 +1,6 @@
-# 创建数据源(DataSource)
+# 1. 创建数据源(DataSource)
 
-# 创建 Postgres 数据源
+## 1.1 创建 Postgres 数据源
 
 - 语法
 
@@ -19,7 +19,7 @@
 def postgresDs = postgres("192.168.0.1", 5432, "postgres", "postgres");
 ```
 
-## 创建 MySQL 数据源
+## 1.2 创建 MySQL 数据源
 
 - 语法
 
@@ -38,7 +38,7 @@ def postgresDs = postgres("192.168.0.1", 5432, "postgres", "postgres");
 def mysqlDs = msyql("192.168.0.1", 3306, "root", "123456");
 ```
 
-## 创建 Oracle 数据源
+## 1.3 创建 Oracle 数据源
 
 - 语法
 
@@ -57,11 +57,11 @@ def mysqlDs = msyql("192.168.0.1", 3306, "root", "123456");
 def oracleDs = oracle("192.168.0.1", 1521, "root", "123456");
 ```
 
-# 数据集(DataSet)操作
+# 2. 数据集(DataSet)操作
 
-## 创建数据集
+## 2.1 创建数据集
 
-### 由数据源创建数据集
+### 2.1.1 由数据源创建数据集
 
 数据集是后续一切数据操作入口。
 
@@ -81,7 +81,7 @@ def mysqlDs = msyql("192.168.0.1", 3306, "root", "123456");
 from(mysqlDs, "t_table");
 ```
 
-### 由数据集创建新数据集
+### 2.1.2 由数据集创建新数据集
 
 可以使用原有的数据集创建新的数据集。
 
@@ -103,7 +103,7 @@ def dataSet = from(mysqlDs, "t_table");
 from(dataSet);
 ```
 
-### 由查询语句创建数据集
+### 2.1.3 由查询语句创建数据集
 
 通过使用数据源原生的 SQL 查询语句创建数据集
 
@@ -122,7 +122,7 @@ def mysqlDs = msyql("192.168.0.1", 3306, "root", "123456");
 mysqlDs.query("select * from t_table");
 ```
 
-## 重命名数据集
+## 2.2 重命名数据集
 
 对数据集进行重命名，后续针对数据集中字段的操作均使用重命名后的新名称
 
@@ -143,7 +143,7 @@ from(mysqlDs, "t_table")
 .alias("t_new_table");
 ```
 
-## 数据集过滤
+## 2.3 数据集过滤
 
 - 语法
 
@@ -162,7 +162,7 @@ def dataSet = from(mysqlDs, "t_table")
              .where("col1 > 10 and col1 < 100");
 ```
 
-## 数据集关联
+## 2.4 数据集关联
 
 - 语法
 
@@ -183,11 +183,11 @@ def dataSet2 = from(mysqlDs, "t_table2")
               .leftJoin(dataSet1, "t_table1.id = t_table2.id");
 ```
 
-## 数据集集合运算
+## 2.5 数据集集合运算
 
 集合运算需要保证两个运算的数据集的对应字段的数据类型相同
 
-### 交集运算
+### 2.5.1 交集运算
 
 - 语法
 
@@ -210,7 +210,7 @@ dataSet1.intersect(dataSet2);
 dataSet1.intersect(dataSet2, "id, name");
 ```
 
-### 并集运算
+### 2.5.2 并集运算
 
 - 语法
 
@@ -230,7 +230,7 @@ def dataSet2 = from(mysqlDs, "t_table2");
 dataSet1.union(dataSet2);
 ```
 
-### 差集运算
+### 2.5.3 差集运算
 
 - 语法
 
@@ -253,7 +253,7 @@ dataSet1.minus(dataSet2);
 dataSet1.minus(dataSet2, "id, name");
 ```
 
-## 数据集分组聚合
+## 2.6 数据集分组聚合
 
 - 语法
 
@@ -275,7 +275,7 @@ dataSet.group("id", "count(mobile) as mobile_cnt")
 dataSet.group("id, month", "count(mobile) as mobile_cnt, sum(sales) as sales")
 ```
 
-## 数据集去重
+## 2.7 数据集去重
 
 - 语法
 
@@ -293,7 +293,7 @@ from(mysqlDs, "t_table1")
 .dictinct("id", "age");
 ```
 
-## 数据集排序
+## 2.8 数据集排序
 
 - 语法
 
@@ -312,7 +312,7 @@ from(mysqlDs, "t_table1")
 .sort("id desc", "age nulls first");
 ```
 
-## 数据集迁移
+## 2.9 数据集迁移
 
 - 语法
 
@@ -335,7 +335,7 @@ dataSet.to(mysqlDs);
 dataSet.to(mysqlDs, "overwrite", "t_table");
 ```
 
-## 数据集遍历
+## 2.10 数据集遍历
 
 - 语法
 
@@ -357,7 +357,7 @@ dataSet.each({
 });
 ```
 
-## 返回数据集
+## 2.11 返回数据集
 
 - 语法
 
@@ -365,21 +365,21 @@ dataSet.each({
   > 
   > - dataSet: 需要返回的数据集
 
-# DDL 操作
+# 3. DDL 操作
 
-## 创建数据表
+## 3.1 创建数据表
 
 DS.create(name, {map})
 
-## 删除数据表
+## 3.2 删除数据表
 
 DS.drop(tableName)
 
-## 清空数据表
+## 3.3 清空数据表
 
 DS.truncate(tableName)
 
-## 展示元数据信息
+## 3.4 展示元数据信息
 
 - 语法
 
